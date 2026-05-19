@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Markdown Editor 编辑器</title><style>*{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,sans-serif;background:#0a0a1a;color:#e0e0e0;height:100vh;display:flex;flex-direction:column}.hdr{padding:10px 16px;background:#111128;border-bottom:1px solid #1e1e3f;display:flex;justify-content:space-between;align-items:center}.hdr h1{font-size:15px;background:linear-gradient(135deg,#00d4ff,#00ff88);-webkit-background-clip:text;-webkit-text-fill-color:transparent}.tools{display:flex;gap:6px}.tools button{background:#16163a;border:1px solid #1e1e3f;color:#e0e0e0;width:32px;height:32px;border-radius:6px;cursor:pointer;font-size:14px}.tools button:hover{border-color:#00d4ff;background:#1e1e50}.panes{flex:1;display:flex;overflow:hidden}.pane{flex:1;display:flex;flex-direction:column}.pane-head{padding:6px 12px;background:#111128;font-size:11px;color:#888;border-bottom:1px solid #1e1e3f}textarea{flex:1;background:#0d1117;color:#c9d1d9;border:none;padding:16px;font-family:'Courier New',monospace;font-size:14px;line-height:1.7;outline:none;resize:none;tab-size:2}.preview{flex:1;padding:16px;overflow-y:auto;background:#0f0f23;font-size:14px;line-height:1.7}.divider{width:1px;background:#1e1e3f}h1,h2,h3{color:#00d4ff;margin:12px 0 6px}p{margin:8px 0}code{background:#16163a;padding:2px 6px;border-radius:4px;font-family:monospace;color:#00ff88;font-size:13px}pre{background:#16163a;padding:12px;border-radius:8px;overflow-x:auto;margin:8px 0}pre code{background:none;padding:0}blockquote{border-left:3px solid #00d4ff;padding-left:12px;color:#888;margin:8px 0}ul,ol{padding-left:20px;margin:8px 0}hr{border:none;border-top:1px solid #1e1e3f;margin:12px 0}strong{color:#fff}a{color:#00d4ff}.st{padding:4px 16px;background:#111128;font-size:11px;color:#888;display:flex;justify-content:space-between;border-top:1px solid #1e1e3f}</style></head><body><div class="hdr"><h1>📝 Markdown Editor</h1><div class="tools"><button onclick="ins('# ')" title="Heading">H</button><button onclick="ins('**','**')" title="Bold"><b>B</b></button><button onclick="ins('*','*')" title="Italic"><i>I</i></button><button onclick="ins('`','`')" title="Code">&lt;/&gt;</button><button onclick="ins('> ')" title="Quote">❝</button><button onclick="ins('- ')" title="List">☰</button><button onclick="ins('---\n')" title="HR">—</button><button onclick="ins('[','](url)')" title="Link">🔗</button></div></div><div class="panes"><div class="pane"><div class="pane-head">✏️ Editor 编辑器</div><textarea id="ed" oninput="render()" spellcheck="false"># Hello World 你好世界
+
+This is a **Markdown Editor** with live preview.
+
+这是一个 **Markdown 编辑器**，支持实时预览。
+
+## Features 特性
+
+- Real-time preview 实时预览
+- Syntax highlighting 语法高亮
+- Dark theme 暗色主题
+
+## Code Example 代码示例
+
+```python
+def hello():
+    print("Hello from MiMo!")
+```
+
+> "The best way to predict the future is to invent it."
+> — Alan Kay
+
+---
+
+Made with ❤️</textarea></div><div class="divider"></div><div class="pane"><div class="pane-head">👁 Preview 预览</div><div class="preview" id="pv"></div></div></div><div class="st"><span id="wc">Words: 0 | Chars: 0</span><span>Markdown + HTML</span></div><script>function render(){const t=document.getElementById('ed').value;let h=t.replace(/^### (.+)$/gm,'<h3>$1</h3>').replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/^# (.+)$/gm,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`(.+?)`/g,'<code>$1</code>').replace(/^> (.+)$/gm,'<blockquote>$1</blockquote>').replace(/^- (.+)$/gm,'<li>$1</li>').replace(/^---$/gm,'<hr>').replace(/\[(.+?)\]\((.+?)\)/g,'<a href="$2">$1</a>').replace(/\n\n/g,'</p><p>').replace(/^/,'<p>').replace(/$/,'</p>');document.getElementById('pv').innerHTML=h;document.getElementById('wc').textContent=`Words: ${t.split(/\\s+/).filter(Boolean).length} | Chars: ${t.length}`}function ins(a,b=''){const el=document.getElementById('ed');const s=el.selectionStart,e=el.selectionEnd;const sel=el.value.substring(s,e);el.value=el.value.substring(0,s)+a+sel+b+el.value.substring(e);el.focus();el.selectionStart=s+a.length;el.selectionEnd=s+a.length+sel.length;render()}render()</script></body></html>
